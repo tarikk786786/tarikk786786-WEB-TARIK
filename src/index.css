@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Playfair Display", serif;
+  
+  --color-tarik-bg: #0D0F12;
+  --color-tarik-sidebar: #161B22;
+  --color-tarik-surface: #1C2128;
+  --color-tarik-border: #30363D;
+  --color-tarik-accent: #2F81F7;
+  --color-tarik-accent-pale: rgba(47, 129, 247, 0.1);
+  --color-tarik-text: #C9D1D9;
+  --color-tarik-text-bright: #F0F6FC;
+  --color-tarik-text-muted: #8B949E;
+  
+  --color-tarik-neon: #00f3ff;
+  --color-tarik-neon-purple: #9d00ff;
+  --color-tarik-neon-pink: #ff00c8;
+  
+  --shadow-neon: 0 0 15px rgba(0, 243, 255, 0.4);
+}
+
+@layer base {
+  body {
+    @apply bg-tarik-bg text-tarik-text font-sans antialiased selection:bg-tarik-neon/30;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-tarik-sidebar/60 backdrop-blur-xl border border-white/5;
+  }
+  
+  .neon-border {
+    @apply border-tarik-neon shadow-[0_0_10px_rgba(0,243,255,0.2)];
+  }
+
+  .ide-pane {
+    @apply bg-tarik-sidebar border-tarik-border;
+  }
+  
+  .ide-input {
+    @apply w-full bg-tarik-surface border border-tarik-border rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-tarik-accent transition-all text-sm;
+  }
+  
+  .ide-btn {
+    @apply flex items-center justify-center gap-2 px-3 py-1.5 rounded-md border border-tarik-border hover:bg-tarik-surface transition-all active:scale-95 text-sm;
+  }
+  
+  .ide-btn-primary {
+    @apply flex items-center justify-center gap-2 px-4 py-2 rounded-md border-none transition-all active:scale-95;
+    @apply bg-tarik-accent text-white hover:bg-tarik-accent/90 text-sm font-semibold;
+  }
+  
+  .ide-scroll {
+    @apply overflow-auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-tarik-border) transparent;
+  }
+}
+
+.markdown-body {
+  @apply text-tarik-text leading-relaxed;
+}
+
+.markdown-body pre {
+  @apply bg-tarik-bg border border-tarik-border rounded-lg my-4 overflow-hidden;
+}
+
+.markdown-body code:not(pre code) {
+  @apply bg-tarik-accent/10 text-tarik-accent px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.markdown-body ul, .markdown-body ol {
+  @apply my-4 ml-6 space-y-2;
+}
+
+.markdown-body ul {
+  @apply list-disc;
+}
+
+.markdown-body ol {
+  @apply list-decimal;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-semibold mt-8 mb-4 tracking-tight;
+}
+
+.markdown-body h1 { @apply text-2xl; }
+.markdown-body h2 { @apply text-xl; }
+.markdown-body h3 { @apply text-lg; }
+
